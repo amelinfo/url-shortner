@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<!-- Parent manages Spring Boot dependency versions and plugin defaults -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.5.6</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+
+	<!-- Project coordinates -->
+	<groupId>com.ameltaleb</groupId>
+	<artifactId>url_shortner</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>url_shortner</name>
+	<description>Java project for URL Shortner</description>
+
+	<!-- Optional metadata (fill in if needed) -->
+	<!--
+	<url>https://github.com/amelinfo/url-shortner</url>
+	<licenses>
+		<license>
+			<name>MIT</name>
+			<url>https://opensource.org/licenses/MIT</url>
+		</license>
+	</licenses>
+	<developers>
+		<developer>
+			<id>ameltaleb</id>
+			<name>Amel Taleb</name>
+		</developer>
+	</developers>
+	<scm>
+		<connection>scm:git:https://github.com/amelinfo/url-shortner.git</connection>
+		<developerConnection>scm:git:ssh://git@github.com/amelinfo/url-shortner.git</developerConnection>
+		<url>https://github.com/amelinfo/url-shortner</url>
+	</scm>
+	-->
+
+	<!-- Build properties -->
+	<properties>
+		<java.version>21</java.version>
+		<!-- Use UTF-8 everywhere -->
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<!-- Set the maven-compiler-plugin release level to match Java version -->
+		<maven.compiler.release>21</maven.compiler.release>
+	</properties>
+	<dependencies>
+		<!-- Spring Boot Actuator for health checks and metrics -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<!-- Redis support for key-value storage -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-redis</artifactId>
+		</dependency>
+		<!-- Bean validation (JSR-380) support -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		<!-- Web (Spring MVC / embedded Tomcat by default) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<!-- Lombok to reduce boilerplate (optional) -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<!-- Testing helpers for Spring Boot applications -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<!-- Configure the compiler plugin to use the project's Java version -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.11.0</version>
+				<configuration>
+					<!-- Use the release flag to ensure correct bootstrapping for Java 21 -->
+					<release>${maven.compiler.release}</release>
+					<!-- Include lombok as an annotation processor so generated code is compiled -->
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>1.18.28</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+			<!-- Spring Boot plugin to build executable jars -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<!-- Exclude lombok from repackaged artifact (it's provided at compile-time only) -->
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
