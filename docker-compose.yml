@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine  # Lightweight Redis image
+    container_name: redis-local
+    ports:
+      - "6379:6379" # Expose Redis on localhost:6379
+    command: redis-server --appendonly yes  # Enable persistence
+    volumes:
+      - redis-data:/data # Save data to disk (survives container restarts)
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]  # Health check for Docker
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  redis-data: # Named volume for Redis data persistence
