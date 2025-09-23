@@ -2,18 +2,25 @@ version: '3.8'
 
 services:
   redis:
-    image: redis:7-alpine  # Lightweight Redis image
-    container_name: redis-local
+    image: redis:7-alpine
+    # container name used locally for easier identification
+    container_name: urlshortner-redis
+    # Expose Redis on localhost:6379 (host:container)
     ports:
-      - "6379:6379" # Expose Redis on localhost:6379
-    command: redis-server --appendonly yes  # Enable persistence
+      - "6379:6379"
+    # Enable AOF persistence to survive restarts
+    command: ["redis-server", "--appendonly", "yes"]
+    # Persist Redis data to a named volume so it survives container recreation
     volumes:
-      - redis-data:/data # Save data to disk (survives container restarts)
+      - redis-data:/data
+    # Restart policy keeps Redis running unless explicitly stopped
+    restart: unless-stopped
+    # Simple healthcheck using redis-cli PING
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]  # Health check for Docker
+      test: ["CMD", "redis-cli", "ping"]
       interval: 10s
-      timeout: 3s
-      retries: 3
+      timeout: 5s
+      retries: 5
 
 volumes:
   redis-data: # Named volume for Redis data persistence
