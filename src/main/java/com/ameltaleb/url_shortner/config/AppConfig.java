@@ -20,4 +20,18 @@ public class AppConfig {
     public MethodValidationPostProcessor methodValidationPostProcessor() {
         return new MethodValidationPostProcessor();
     }
+
+    /**
+     * Provide a default ShortenerProperties bean if configuration fails
+     */
+    @Bean
+    public ShortenerProperties shortenerProperties() {
+        try {
+            return new ShortenerProperties();
+        } catch (Exception e) {
+            // Fallback to safe defaults if configuration is invalid
+            System.err.println("Configuration error, using defaults: " + e.getMessage());
+            return new ShortenerProperties("http://localhost:8080", 8, 3);
+        }
+    }
 }

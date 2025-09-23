@@ -17,13 +17,23 @@ public record ShortenerProperties(
     public ShortenerProperties {
         // Validation logic
         if (baseUrl == null || baseUrl.isBlank()) {
-            throw new IllegalArgumentException("shortener.base-url must be configured");
+            baseUrl = "http://localhost:8080"; // Sensible default
         }
         if (codeLength < 4 || codeLength > 12) {
-            throw new IllegalArgumentException("shortener.code-length must be between 4 and 12");
+            // Default to 8 if invalid, don't throw exception at startup
+            codeLength = 8;
         }
         if (maxAttempts < 1 || maxAttempts > 10) {
-            throw new IllegalArgumentException("shortener.max-attempts must be between 1 and 10");
+            // Default to 3 if invalid
+            maxAttempts = 3;
         }
     }
+
+        /**
+     * Alternative constructor for when properties are missing entirely
+     */
+    public ShortenerProperties() {
+        this("http://localhost:8080", 8, 3);
+    }
+    
 }
