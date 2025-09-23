@@ -3,7 +3,6 @@ package com.ameltaleb.url_shortner.service;
 import org.springframework.stereotype.Component;
 
 import java.security.SecureRandom;
-import java.util.Base64;
 
 /**
  * REPOSIBILITY: Generate unique, URL-friendly short codes
